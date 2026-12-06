@@ -19,6 +19,33 @@ const _line = Color(0xFFEAE1DC);
 const _storePhone = '9905138225';
 const _storeWhatsApp = '919905138225';
 
+const _homeCategoryTiles = [
+  (
+    'Dresses',
+    'Fluid silhouettes, made for your kind of occasion.',
+    'assets/images/category-dresses.jpg',
+    '01',
+  ),
+  (
+    'Makeup',
+    'Color and care, down to the finishing touch.',
+    'assets/images/category-makeup.jpg',
+    '02',
+  ),
+  (
+    'Handbags',
+    'The pieces that make the look your own.',
+    'assets/images/category-handbags.jpg',
+    '03',
+  ),
+  (
+    'Jewellery',
+    'A little shine, made to feel like your own.',
+    'assets/images/category-jewellery.jpg',
+    '04',
+  ),
+];
+
 void _notice(BuildContext context, String message) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
@@ -387,8 +414,47 @@ class _EmptyState extends StatelessWidget {
       );
 }
 
-class HomeTab extends StatelessWidget {
+class HomeTab extends StatefulWidget {
   const HomeTab({super.key});
+
+  @override
+  State<HomeTab> createState() => _HomeTabState();
+}
+
+class _HomeTabState extends State<HomeTab> with SingleTickerProviderStateMixin {
+  late final AnimationController _intro;
+
+  @override
+  void initState() {
+    super.initState();
+    _intro = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1050),
+    )..forward();
+  }
+
+  @override
+  void dispose() {
+    _intro.dispose();
+    super.dispose();
+  }
+
+  Widget _enter(Widget child, double start, double end) {
+    final animation = CurvedAnimation(
+      parent: _intro,
+      curve: Interval(start, end, curve: Curves.easeOutCubic),
+    );
+    return FadeTransition(
+      opacity: animation,
+      child: SlideTransition(
+        position: Tween<Offset>(
+          begin: const Offset(0, .055),
+          end: Offset.zero,
+        ).animate(animation),
+        child: child,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -400,89 +466,86 @@ class HomeTab extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: SizedBox(
-              height: 345,
-              child: Stack(fit: StackFit.expand, children: [
-                Image.asset('assets/images/ajiomart-colour-campaign.jpg',
-                    fit: BoxFit.cover, alignment: const Alignment(0, -.18)),
-                const DecoratedBox(
-                    decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                            begin: Alignment.bottomCenter,
-                            end: Alignment.topCenter,
-                            colors: [Color(0xCC231416), Color(0x001A1112)],
-                            stops: [0, .78]))),
-                Positioned(
-                  left: 22,
-                  right: 22,
-                  bottom: 23,
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const _Eyebrow('The new season edit'),
-                        const SizedBox(height: 7),
-                        const Text('Make room\nfor a little more you.',
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 31,
-                                height: 1.07,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: -.8)),
-                        const SizedBox(height: 15),
-                        FilledButton.tonal(
-                            onPressed: () => _goTab(context, 1),
-                            style: FilledButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                foregroundColor: _ink),
-                            child: const Text('Shop the collection')),
-                      ]),
-                ),
-              ]),
-            ),
-          ),
-          const SizedBox(height: 24),
-          const _SectionHeading('Shop by mood'),
-          const SizedBox(height: 12),
-          SizedBox(
-            height: 91,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: productCategories.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 9),
-              itemBuilder: (context, index) {
-                final category = productCategories[index];
-                return InkWell(
-                  borderRadius: BorderRadius.circular(18),
-                  onTap: () {
-                    ShopTab.requestedCategory.value = category;
-                    _goTab(context, 1);
-                  },
-                  child: Container(
-                    width: 94,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 14),
-                    decoration: BoxDecoration(
-                        color: const Color(0xFFF0E7E1),
-                        borderRadius: BorderRadius.circular(18)),
+          _enter(
+            ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: SizedBox(
+                height: 345,
+                child: Stack(fit: StackFit.expand, children: [
+                  Image.asset('assets/images/ajiomart-colour-campaign.jpg',
+                      fit: BoxFit.cover, alignment: const Alignment(0, -.18)),
+                  const DecoratedBox(
+                      decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                              begin: Alignment.bottomCenter,
+                              end: Alignment.topCenter,
+                              colors: [Color(0xCC231416), Color(0x001A1112)],
+                              stops: [0, .78]))),
+                  Positioned(
+                    left: 22,
+                    right: 22,
+                    bottom: 23,
                     child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(_categoryIcon(category), size: 22, color: _wine),
+                          const _Eyebrow('The new season edit'),
                           const SizedBox(height: 7),
-                          Text(category,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                  color: _ink,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w700)),
+                          const Text('Make room\nfor a little more you.',
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 31,
+                                  height: 1.07,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: -.8)),
+                          const SizedBox(height: 15),
+                          FilledButton.tonal(
+                              onPressed: () => _goTab(context, 1),
+                              style: FilledButton.styleFrom(
+                                  backgroundColor: Colors.white,
+                                  foregroundColor: _ink),
+                              child: const Text('Shop the collection')),
                         ]),
                   ),
-                );
-              },
+                ]),
+              ),
             ),
+            0,
+            .48,
+          ),
+          const SizedBox(height: 24),
+          _enter(
+            const _SectionHeading('Shop by category'),
+            .08,
+            .48,
+          ),
+          const SizedBox(height: 12),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: _homeCategoryTiles.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 11,
+              mainAxisSpacing: 11,
+              childAspectRatio: .88,
+            ),
+            itemBuilder: (context, index) {
+              final tile = _homeCategoryTiles[index];
+              return _enter(
+                _HomeCategoryTile(
+                  title: tile.$1,
+                  copy: tile.$2,
+                  imageAsset: tile.$3,
+                  indexLabel: tile.$4,
+                  onTap: () {
+                    ShopTab.requestedCategory.value = tile.$1;
+                    _goTab(context, 1);
+                  },
+                ),
+                .15 + index * .1,
+                .62 + index * .1,
+              );
+            },
           ),
           const SizedBox(height: 24),
           _SectionHeading('Ajiomart favourites',
@@ -547,6 +610,124 @@ class HomeTab extends StatelessWidget {
   }
 }
 
+class _HomeCategoryTile extends StatelessWidget {
+  const _HomeCategoryTile({
+    required this.title,
+    required this.copy,
+    required this.imageAsset,
+    required this.indexLabel,
+    required this.onTap,
+  });
+
+  final String title;
+  final String copy;
+  final String imageAsset;
+  final String indexLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+        color: const Color(0xFFF0E7E1),
+        borderRadius: BorderRadius.circular(19),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Stack(fit: StackFit.expand, children: [
+            Image.asset(
+              imageAsset,
+              fit: BoxFit.cover,
+              frameBuilder: (context, child, frame, wasSynchronouslyLoaded) =>
+                  AnimatedOpacity(
+                opacity: frame == null && !wasSynchronouslyLoaded ? 0 : 1,
+                duration: const Duration(milliseconds: 420),
+                curve: Curves.easeOut,
+                child: child,
+              ),
+            ),
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x120E090A), Color(0xD91B1113)],
+                  stops: [0, .98],
+                ),
+              ),
+            ),
+            Positioned(
+              top: 12,
+              left: 12,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(.92),
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Text(
+                  '$indexLabel / 04',
+                  style: const TextStyle(
+                    color: _ink,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: .7,
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 14,
+              right: 14,
+              bottom: 14,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          title,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -.2,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          copy,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 10,
+                            height: 1.25,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 7),
+                  Container(
+                    width: 32,
+                    height: 32,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.arrow_outward_rounded,
+                        color: _wine, size: 17),
+                  ),
+                ],
+              ),
+            ),
+          ]),
+        ),
+      );
+}
+
 class _LookbookSection extends StatefulWidget {
   const _LookbookSection();
 
@@ -574,6 +755,12 @@ class _LookbookSectionState extends State<_LookbookSection> {
       'One last detail. Then, out the door.',
       'assets/images/ajiomart-lookbook-handbag.jpg'
     ),
+    (
+      'Jewellery',
+      'The finishing touch',
+      'Small details. Entirely your signature.',
+      'assets/images/category-jewellery.jpg'
+    ),
   ];
   int _active = 0;
 
@@ -589,7 +776,16 @@ class _LookbookSectionState extends State<_LookbookSection> {
           height: 280,
           child: Stack(fit: StackFit.expand, children: [
             AnimatedSwitcher(
-              duration: const Duration(milliseconds: 260),
+              duration: const Duration(milliseconds: 480),
+              switchInCurve: Curves.easeOutCubic,
+              switchOutCurve: Curves.easeInCubic,
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: ScaleTransition(
+                  scale: Tween<double>(begin: 1.035, end: 1).animate(animation),
+                  child: child,
+                ),
+              ),
               child: Image.asset(story.$4,
                   key: ValueKey(story.$4), fit: BoxFit.cover),
             ),
@@ -1836,9 +2032,10 @@ Future<void> _confirmDeleteAccount(
       path: 'care@ajiomart.com',
       queryParameters: {
         'subject': 'Ajiomart account deletion request',
-        'body': 'Please delete my Ajiomart account and associated personal data.\n\n'
-            'Registered email: ${user.email}\n'
-            'Account reference: ${user.id}\n',
+        'body':
+            'Please delete my Ajiomart account and associated personal data.\n\n'
+                'Registered email: ${user.email}\n'
+                'Account reference: ${user.id}\n',
       },
     );
     final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -2202,24 +2399,24 @@ class PrivacyScreen extends StatelessWidget {
             const SizedBox(height: 8),
             TextButton.icon(
                 onPressed: () => launchUrl(
-                  Uri(
-                    scheme: 'mailto',
-                    path: 'care@ajiomart.com',
-                    queryParameters: {
-                      'subject': 'Ajiomart account deletion request',
-                    },
-                  ),
-                  mode: LaunchMode.externalApplication,
-                ),
+                      Uri(
+                        scheme: 'mailto',
+                        path: 'care@ajiomart.com',
+                        queryParameters: {
+                          'subject': 'Ajiomart account deletion request',
+                        },
+                      ),
+                      mode: LaunchMode.externalApplication,
+                    ),
                 icon: const Icon(Icons.mail_outline_rounded),
                 label: const Text('Email Ajiomart support')),
             const SizedBox(height: 4),
             TextButton.icon(
                 onPressed: () => launchUrl(
-                  Uri.parse(
-                      'https://roshansingh225.github.io/ajiomart-app/privacy.html'),
-                  mode: LaunchMode.externalApplication,
-                ),
+                      Uri.parse(
+                          'https://roshansingh225.github.io/ajiomart-app/privacy.html'),
+                      mode: LaunchMode.externalApplication,
+                    ),
                 icon: const Icon(Icons.open_in_new_rounded),
                 label: const Text('Read the full privacy policy online')),
             SizedBox(height: 16),
