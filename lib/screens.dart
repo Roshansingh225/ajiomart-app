@@ -12,12 +12,10 @@ import 'main.dart';
 import 'models.dart';
 import 'store_api.dart';
 
-const _wine = Color(0xFF8D344B);
-const _ink = Color(0xFF271C1D);
-const _muted = Color(0xFF76696A);
-const _line = Color(0xFFEAE1DC);
 const _storePhone = '9905138225';
 const _storeWhatsApp = '919905138225';
+const _photoInk = Color(0xFF271C1D);
+const _photoWine = Color(0xFF8D344B);
 
 const _homeCategoryTiles = [
   (
@@ -94,12 +92,12 @@ class _ShopShellState extends State<ShopShell> {
                   width: 30, height: 30, fit: BoxFit.cover),
             ),
             const SizedBox(width: 10),
-            const Text('AJIOMART',
+            Text('AJIOMART',
                 style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.9,
-                    color: _ink)),
+                    color: Theme.of(context).colorScheme.onSurface)),
           ]),
         ),
         actions: [
@@ -124,13 +122,13 @@ class _ShopShellState extends State<ShopShell> {
       body: IndexedStack(index: _tab, children: pages),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'style-assistant',
-        backgroundColor: const Color(0xFF3A272B),
-        foregroundColor: Colors.white,
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        foregroundColor: Theme.of(context).colorScheme.onPrimary,
         onPressed: () => showModalBottomSheet<void>(
           context: context,
           isScrollControlled: true,
           useSafeArea: true,
-          backgroundColor: const Color(0xFFFCF9F6),
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
           builder: (_) => const _StyleAssistantSheet(),
         ),
         icon: const Icon(Icons.auto_awesome_rounded, size: 19),
@@ -182,21 +180,23 @@ class _SectionHeading extends StatelessWidget {
             TextButton(
                 onPressed: onAction,
                 child: Text(action!,
-                    style: const TextStyle(
-                        color: _wine, fontWeight: FontWeight.w700))),
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.primary,
+                        fontWeight: FontWeight.w700))),
         ],
       );
 }
 
 class _Eyebrow extends StatelessWidget {
-  const _Eyebrow(this.text);
+  const _Eyebrow(this.text, {this.color});
   final String text;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => Text(
         text.toUpperCase(),
-        style: const TextStyle(
-            color: _wine,
+        style: TextStyle(
+            color: color ?? Theme.of(context).colorScheme.primary,
             fontSize: 11,
             fontWeight: FontWeight.w800,
             letterSpacing: 1.55),
@@ -215,14 +215,15 @@ class _ProductImage extends StatelessWidget {
       fit: BoxFit.cover,
       loadingBuilder: (context, child, progress) => progress == null
           ? child
-          : const ColoredBox(
-              color: Color(0xFFF2EAE4),
+          : ColoredBox(
+              color: Theme.of(context).colorScheme.surfaceContainerHigh,
               child: Center(
                   child: SizedBox(
                       width: 22,
                       height: 22,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2, color: _wine)))),
+                          strokeWidth: 2,
+                          color: Theme.of(context).colorScheme.primary)))),
       errorBuilder: (_, __, ___) => const _ImagePlaceholder(),
     );
   }
@@ -231,11 +232,11 @@ class _ProductImage extends StatelessWidget {
 class _ImagePlaceholder extends StatelessWidget {
   const _ImagePlaceholder();
   @override
-  Widget build(BuildContext context) => const ColoredBox(
-        color: Color(0xFFF2EAE4),
+  Widget build(BuildContext context) => ColoredBox(
+        color: Theme.of(context).colorScheme.surfaceContainerHigh,
         child: Center(
-            child:
-                Icon(Icons.image_outlined, size: 32, color: Color(0xFFB9A8A1))),
+            child: Icon(Icons.image_outlined,
+                size: 32, color: Theme.of(context).colorScheme.outline)),
       );
 }
 
@@ -247,7 +248,7 @@ class _ProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final api = StoreScope.of(context);
     return Material(
-      color: Colors.white,
+      color: Theme.of(context).colorScheme.surfaceContainerLow,
       borderRadius: BorderRadius.circular(18),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -276,7 +277,7 @@ class _ProductCard extends StatelessWidget {
                                 style: const TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w700,
-                                    color: _ink)))),
+                                    color: _photoInk)))),
                   Positioned(
                     top: 4,
                     right: 4,
@@ -289,7 +290,7 @@ class _ProductCard extends StatelessWidget {
                           api.wishlistIds.contains(product.id)
                               ? Icons.favorite
                               : Icons.favorite_border,
-                          color: _wine,
+                          color: _photoWine,
                           size: 19),
                     ),
                   ),
@@ -304,8 +305,8 @@ class _ProductCard extends StatelessWidget {
                   Text(product.category.toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          color: _muted,
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                           fontSize: 9,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.15)),
@@ -313,26 +314,28 @@ class _ProductCard extends StatelessWidget {
                   Text(product.name,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 13,
                           height: 1.25,
                           fontWeight: FontWeight.w700,
-                          color: _ink)),
+                          color: Theme.of(context).colorScheme.onSurface)),
                   const SizedBox(height: 7),
                   Row(children: [
                     Text(money(product.price),
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w800,
-                            color: _ink)),
+                            color: Theme.of(context).colorScheme.onSurface)),
                     if (product.originalPrice > product.price) ...[
                       const SizedBox(width: 6),
                       Flexible(
                           child: Text(money(product.originalPrice),
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 10,
-                                  color: _muted,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
                                   decoration: TextDecoration.lineThrough))),
                     ],
                   ]),
@@ -396,7 +399,7 @@ class _EmptyState extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 48),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, size: 42, color: const Color(0xFFBDA5A2)),
+            Icon(icon, size: 42, color: Theme.of(context).colorScheme.outline),
             const SizedBox(height: 12),
             Text(title,
                 textAlign: TextAlign.center,
@@ -461,7 +464,7 @@ class _HomeTabState extends State<HomeTab> with SingleTickerProviderStateMixin {
     final api = StoreScope.of(context);
     final picks = api.products.take(4).toList();
     return RefreshIndicator(
-      color: _wine,
+      color: Theme.of(context).colorScheme.primary,
       onRefresh: api.refreshProducts,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
@@ -488,7 +491,8 @@ class _HomeTabState extends State<HomeTab> with SingleTickerProviderStateMixin {
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const _Eyebrow('The new season edit'),
+                          const _Eyebrow('The new season edit',
+                              color: Colors.white),
                           const SizedBox(height: 7),
                           const Text('Make room\nfor a little more you.',
                               style: TextStyle(
@@ -502,7 +506,7 @@ class _HomeTabState extends State<HomeTab> with SingleTickerProviderStateMixin {
                               onPressed: () => _goTab(context, 1),
                               style: FilledButton.styleFrom(
                                   backgroundColor: Colors.white,
-                                  foregroundColor: _ink),
+                                  foregroundColor: _photoInk),
                               child: const Text('Shop the collection')),
                         ]),
                   ),
@@ -551,9 +555,11 @@ class _HomeTabState extends State<HomeTab> with SingleTickerProviderStateMixin {
           _SectionHeading('Ajiomart favourites',
               action: 'View all', onAction: () => _goTab(context, 1)),
           if (api.productsLoading && picks.isEmpty)
-            const Padding(
-                padding: EdgeInsets.all(30),
-                child: Center(child: CircularProgressIndicator(color: _wine)))
+            Padding(
+                padding: const EdgeInsets.all(30),
+                child: Center(
+                    child: CircularProgressIndicator(
+                        color: Theme.of(context).colorScheme.primary)))
           else if (picks.isEmpty)
             Padding(
                 padding: const EdgeInsets.only(top: 10),
@@ -627,7 +633,7 @@ class _HomeCategoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-        color: const Color(0xFFF0E7E1),
+        color: Theme.of(context).colorScheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(19),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -666,7 +672,7 @@ class _HomeCategoryTile extends StatelessWidget {
                 child: Text(
                   '$indexLabel / 04',
                   style: const TextStyle(
-                    color: _ink,
+                    color: _photoInk,
                     fontSize: 9,
                     fontWeight: FontWeight.w800,
                     letterSpacing: .7,
@@ -718,7 +724,7 @@ class _HomeCategoryTile extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.arrow_outward_rounded,
-                        color: _wine, size: 17),
+                        color: _photoWine, size: 17),
                   ),
                 ],
               ),
@@ -830,7 +836,7 @@ class _LookbookSectionState extends State<_LookbookSection> {
                         },
                         style: FilledButton.styleFrom(
                             backgroundColor: Colors.white,
-                            foregroundColor: _ink,
+                            foregroundColor: _photoInk,
                             minimumSize: const Size(0, 40)),
                         child: const Text('Shop the story'),
                       ),
@@ -840,7 +846,7 @@ class _LookbookSectionState extends State<_LookbookSection> {
                             (_active + _stories.length - 1) % _stories.length),
                         style:
                             IconButton.styleFrom(backgroundColor: Colors.white),
-                        icon: const Icon(Icons.chevron_left, color: _ink),
+                        icon: const Icon(Icons.chevron_left, color: _photoInk),
                       ),
                       const SizedBox(width: 4),
                       IconButton.filledTonal(
@@ -848,7 +854,7 @@ class _LookbookSectionState extends State<_LookbookSection> {
                             () => _active = (_active + 1) % _stories.length),
                         style:
                             IconButton.styleFrom(backgroundColor: Colors.white),
-                        icon: const Icon(Icons.chevron_right, color: _ink),
+                        icon: const Icon(Icons.chevron_right, color: _photoInk),
                       ),
                     ]),
                   ]),
@@ -865,7 +871,9 @@ class _LookbookSectionState extends State<_LookbookSection> {
                   onPressed: () => setState(() => _active = index),
                   child: Text(_stories[index].$1,
                       style: TextStyle(
-                          color: _active == index ? _wine : _muted,
+                          color: _active == index
+                              ? Theme.of(context).colorScheme.primary
+                              : Theme.of(context).colorScheme.onSurfaceVariant,
                           fontSize: 10,
                           fontWeight: _active == index
                               ? FontWeight.w800
@@ -906,12 +914,17 @@ class _ServiceItem extends StatelessWidget {
   final String caption;
   @override
   Widget build(BuildContext context) => Column(children: [
-        Icon(icon, size: 21, color: _wine),
+        Icon(icon, size: 21, color: Theme.of(context).colorScheme.primary),
         const SizedBox(height: 5),
         Text(title,
-            style: const TextStyle(
-                fontSize: 11, fontWeight: FontWeight.w800, color: _ink)),
-        Text(caption, style: const TextStyle(fontSize: 10, color: _muted))
+            style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+                color: Theme.of(context).colorScheme.onSurface)),
+        Text(caption,
+            style: TextStyle(
+                fontSize: 10,
+                color: Theme.of(context).colorScheme.onSurfaceVariant))
       ]);
 }
 
@@ -951,15 +964,15 @@ class _StyleAssistantSheetState extends State<_StyleAssistantSheet> {
         height: MediaQuery.sizeOf(context).height * .72,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            const Expanded(
+            Expanded(
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                  _Eyebrow('Ajiomart AI'),
-                  SizedBox(height: 3),
+                  const _Eyebrow('Ajiomart AI'),
+                  const SizedBox(height: 3),
                   Text('Style Assistant',
                       style: TextStyle(
-                          color: _ink,
+                          color: Theme.of(context).colorScheme.onSurface,
                           fontSize: 21,
                           fontWeight: FontWeight.w700))
                 ])),
@@ -984,12 +997,18 @@ class _StyleAssistantSheetState extends State<_StyleAssistantSheet> {
                                       MediaQuery.sizeOf(context).width * .78),
                               decoration: BoxDecoration(
                                   color: message.$1
-                                      ? const Color(0xFFF0DDE2)
-                                      : Colors.white,
+                                      ? Theme.of(context)
+                                          .colorScheme
+                                          .secondaryContainer
+                                      : Theme.of(context)
+                                          .colorScheme
+                                          .surfaceContainerHigh,
                                   borderRadius: BorderRadius.circular(15)),
                               child: Text(message.$2,
-                                  style: const TextStyle(
-                                      color: _ink,
+                                  style: TextStyle(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurface,
                                       fontSize: 13,
                                       height: 1.4)))))
                       .toList())),
@@ -998,8 +1017,9 @@ class _StyleAssistantSheetState extends State<_StyleAssistantSheet> {
               runSpacing: 4,
               children: _prompts
                   .map((prompt) => ActionChip(
-                      avatar: const Icon(Icons.auto_awesome,
-                          size: 13, color: _wine),
+                      avatar: Icon(Icons.auto_awesome,
+                          size: 13,
+                          color: Theme.of(context).colorScheme.primary),
                       label: Text(prompt, style: const TextStyle(fontSize: 10)),
                       onPressed: () => _ask(prompt)))
                   .toList()),
@@ -1072,18 +1092,6 @@ void _goTab(BuildContext context, int index) {
   shell?.selectTab(index);
 }
 
-IconData _categoryIcon(String category) => switch (category) {
-      'Dresses' => Icons.checkroom_outlined,
-      'Co-ords' => Icons.style_outlined,
-      'Makeup' => Icons.brush_outlined,
-      'Skincare' => Icons.spa_outlined,
-      'Fragrance' => Icons.air_outlined,
-      'Handbags' => Icons.shopping_bag_outlined,
-      'Jewellery' => Icons.auto_awesome_outlined,
-      'Footwear' => Icons.ice_skating_outlined,
-      _ => Icons.local_mall_outlined,
-    };
-
 class ShopTab extends StatefulWidget {
   const ShopTab({super.key});
   static final requestedCategory = ValueNotifier<String?>(null);
@@ -1147,9 +1155,11 @@ class _ShopTabState extends State<ShopTab> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const _Eyebrow('The complete collection'),
           const SizedBox(height: 5),
-          const Text('Find your next favourite.',
+          Text('Find your next favourite.',
               style: TextStyle(
-                  color: _ink, fontSize: 23, fontWeight: FontWeight.w700)),
+                  color: Theme.of(context).colorScheme.onSurface,
+                  fontSize: 23,
+                  fontWeight: FontWeight.w700)),
           const SizedBox(height: 13),
           TextField(
               controller: _search,
@@ -1171,14 +1181,17 @@ class _ShopTabState extends State<ShopTab> {
                                   selected: _category == category,
                                   onSelected: (_) =>
                                       setState(() => _category = category),
-                                  selectedColor: const Color(0xFFF0DDE2)),
+                                  selectedColor: Theme.of(context)
+                                      .colorScheme
+                                      .secondaryContainer),
                             ))
                         .toList()),
               ),
             ),
             PopupMenuButton<String>(
               tooltip: 'Sort products',
-              icon: const Icon(Icons.tune_rounded, color: _wine),
+              icon: Icon(Icons.tune_rounded,
+                  color: Theme.of(context).colorScheme.primary),
               onSelected: (value) => setState(() => _sort = value),
               itemBuilder: (_) => [
                 'Featured',
@@ -1191,12 +1204,16 @@ class _ShopTabState extends State<ShopTab> {
           Padding(
               padding: const EdgeInsets.only(top: 2, bottom: 5),
               child: Text('${filtered.length} pieces · $_sort',
-                  style: const TextStyle(fontSize: 11, color: _muted))),
+                  style: TextStyle(
+                      fontSize: 11,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant))),
         ]),
       ),
       if (api.productsLoading && api.products.isEmpty)
-        const Expanded(
-            child: Center(child: CircularProgressIndicator(color: _wine)))
+        Expanded(
+            child: Center(
+                child: CircularProgressIndicator(
+                    color: Theme.of(context).colorScheme.primary)))
       else
         Expanded(child: _ProductGrid(products: filtered)),
     ]);
@@ -1217,20 +1234,20 @@ class WishlistTab extends StatelessWidget {
           message: 'Tap the heart on a product to keep it close.');
     }
     return Column(children: [
-      const Padding(
-          padding: EdgeInsets.fromLTRB(18, 18, 18, 7),
+      Padding(
+          padding: const EdgeInsets.fromLTRB(18, 18, 18, 7),
           child: Align(
               alignment: Alignment.centerLeft,
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _Eyebrow('Your collection'),
-                    SizedBox(height: 5),
+                    const _Eyebrow('Your collection'),
+                    const SizedBox(height: 5),
                     Text('Wishlist',
                         style: TextStyle(
                             fontSize: 26,
                             fontWeight: FontWeight.w700,
-                            color: _ink))
+                            color: Theme.of(context).colorScheme.onSurface))
                   ]))),
       Expanded(child: _ProductGrid(products: items)),
     ]);
@@ -1253,7 +1270,9 @@ class CartTab extends StatelessWidget {
           onPressed: () => Navigator.pushNamed(context, '/auth'));
     }
     if (api.cartLoading) {
-      return const Center(child: CircularProgressIndicator(color: _wine));
+      return Center(
+          child: CircularProgressIndicator(
+              color: Theme.of(context).colorScheme.primary));
     }
     if (api.cart.isEmpty) {
       return const _EmptyState(
@@ -1267,21 +1286,22 @@ class CartTab extends StatelessWidget {
       Padding(
           padding: const EdgeInsets.fromLTRB(18, 17, 18, 10),
           child: Row(children: [
-            const Expanded(
+            Expanded(
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                  _Eyebrow('Your picks'),
-                  SizedBox(height: 4),
+                  const _Eyebrow('Your picks'),
+                  const SizedBox(height: 4),
                   Text('Your Ajiomart bag.',
                       style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
-                          color: _ink))
+                          color: Theme.of(context).colorScheme.onSurface))
                 ])),
             Text('${api.cartCount} item${api.cartCount == 1 ? '' : 's'}',
-                style:
-                    const TextStyle(color: _muted, fontWeight: FontWeight.w600))
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w600))
           ])),
       Expanded(
           child: ListView.separated(
@@ -1293,26 +1313,36 @@ class CartTab extends StatelessWidget {
           top: false,
           child: Container(
             padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
-            decoration: const BoxDecoration(
-                color: Colors.white,
-                border: Border(top: BorderSide(color: _line))),
+            decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                border: Border(
+                    top: BorderSide(
+                        color: Theme.of(context).colorScheme.outlineVariant))),
             child: Column(children: [
               Row(children: [
-                const Expanded(
+                Expanded(
                     child: Text('Pay online and save 10%',
-                        style: TextStyle(color: _muted, fontSize: 12))),
+                        style: TextStyle(
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
+                            fontSize: 12))),
                 Text(money(onlineTotal),
-                    style: const TextStyle(
-                        color: _wine, fontWeight: FontWeight.w800))
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.primary,
+                        fontWeight: FontWeight.w800))
               ]),
               const SizedBox(height: 4),
               Row(children: [
-                const Expanded(
+                Expanded(
                     child: Text('Cash on Delivery (includes ₹20 fee)',
-                        style: TextStyle(color: _muted, fontSize: 12))),
+                        style: TextStyle(
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
+                            fontSize: 12))),
                 Text(money(codTotal),
-                    style: const TextStyle(
-                        color: _ink, fontWeight: FontWeight.w700))
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurface,
+                        fontWeight: FontWeight.w700))
               ]),
               const SizedBox(height: 12),
               SizedBox(
@@ -1349,8 +1379,8 @@ class _CartLineCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                   Text(line.product.category.toUpperCase(),
-                      style: const TextStyle(
-                          color: _muted,
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                           fontSize: 9,
                           letterSpacing: 1.2,
                           fontWeight: FontWeight.w800)),
@@ -1358,18 +1388,23 @@ class _CartLineCard extends StatelessWidget {
                   Text(line.product.name,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          color: _ink,
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
                           fontWeight: FontWeight.w700,
                           fontSize: 14)),
                   const SizedBox(height: 3),
                   Text('${line.color} · ${line.size}',
-                      style: const TextStyle(color: _muted, fontSize: 11)),
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          fontSize: 11)),
                   const SizedBox(height: 10),
                   Row(children: [
                     Container(
                         decoration: BoxDecoration(
-                            border: Border.all(color: _line),
+                            border: Border.all(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .outlineVariant),
                             borderRadius: BorderRadius.circular(10)),
                         child: Row(children: [
                           _QuantityButton(
@@ -1377,8 +1412,10 @@ class _CartLineCard extends StatelessWidget {
                               onTap: () => _changeQuantity(
                                   context, api, line, line.quantity - 1)),
                           Text('${line.quantity}',
-                              style: const TextStyle(
-                                  color: _ink, fontWeight: FontWeight.w700)),
+                              style: TextStyle(
+                                  color:
+                                      Theme.of(context).colorScheme.onSurface,
+                                  fontWeight: FontWeight.w700)),
                           _QuantityButton(
                               icon: Icons.add,
                               onTap: () => _changeQuantity(
@@ -1386,8 +1423,9 @@ class _CartLineCard extends StatelessWidget {
                         ])),
                     const Spacer(),
                     Text(money(line.lineTotal),
-                        style: const TextStyle(
-                            color: _ink, fontWeight: FontWeight.w800)),
+                        style: TextStyle(
+                            color: Theme.of(context).colorScheme.onSurface,
+                            fontWeight: FontWeight.w800)),
                   ]),
                 ])),
           ])),
@@ -1417,7 +1455,7 @@ class _QuantityButton extends StatelessWidget {
       visualDensity: VisualDensity.compact,
       iconSize: 17,
       constraints: const BoxConstraints.tightFor(width: 34, height: 34),
-      icon: Icon(icon, color: _wine));
+      icon: Icon(icon, color: Theme.of(context).colorScheme.primary));
 }
 
 class CheckoutScreen extends StatefulWidget {
@@ -1513,9 +1551,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               children: [
                 const _Eyebrow('Delivery address'),
                 const SizedBox(height: 5),
-                const Text('Where should we send it?',
+                Text('Where should we send it?',
                     style: TextStyle(
-                        color: _ink,
+                        color: Theme.of(context).colorScheme.onSurface,
                         fontSize: 23,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 15),
@@ -1564,7 +1602,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   Padding(
                       padding: const EdgeInsets.only(top: 4, left: 4),
                       child: Text(_pinStatus,
-                          style: const TextStyle(color: _muted, fontSize: 11))),
+                          style: TextStyle(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
+                              fontSize: 11))),
                 const SizedBox(height: 23),
                 const _Eyebrow('Payment method'),
                 const SizedBox(height: 8),
@@ -1588,27 +1630,29 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     child: Padding(
                         padding: const EdgeInsets.all(16),
                         child: Column(children: [
-                          _priceRow('Items subtotal', money(subtotal)),
+                          _priceRow(context, 'Items subtotal', money(subtotal)),
                           if (discount > 0) ...[
                             const SizedBox(height: 7),
-                            _priceRow(
-                                'Online payment savings', '−${money(discount)}',
-                                color: const Color(0xFF50755D))
+                            _priceRow(context, 'Online payment savings',
+                                '−${money(discount)}',
+                                color: Theme.of(context).colorScheme.tertiary)
                           ],
                           if (cod > 0) ...[
                             const SizedBox(height: 7),
-                            _priceRow('COD fee', money(cod))
+                            _priceRow(context, 'COD fee', money(cod))
                           ],
                           const Padding(
                               padding: EdgeInsets.symmetric(vertical: 11),
                               child: Divider(height: 1)),
-                          _priceRow('Total', money(total), bold: true),
+                          _priceRow(context, 'Total', money(total), bold: true),
                         ]))),
                 if (_status.isNotEmpty)
                   Padding(
                       padding: const EdgeInsets.only(top: 12),
                       child: Text(_status,
-                          style: const TextStyle(color: _wine, fontSize: 13))),
+                          style: TextStyle(
+                              color: Theme.of(context).colorScheme.primary,
+                              fontSize: 13))),
                 const SizedBox(height: 14),
                 FilledButton.icon(
                     onPressed: _working ? null : _placeOrder,
@@ -1629,10 +1673,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     icon: const Icon(Icons.chat_bubble_outline),
                     label: const Text('Need help? WhatsApp us')),
                 const SizedBox(height: 9),
-                const Text(
+                Text(
                     'Your account and payment are protected by Supabase and Razorpay.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: _muted, fontSize: 11)),
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        fontSize: 11)),
               ])),
     );
   }
@@ -1816,8 +1862,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     await showDialog<void>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-              icon: const Icon(Icons.check_circle_outline,
-                  color: Color(0xFF50755D), size: 42),
+              icon: Icon(Icons.check_circle_outline,
+                  color: Theme.of(context).colorScheme.tertiary, size: 42),
               title: const Text('Order placed'),
               content: Text(
                   'Your order ${order.id.substring(0, order.id.length > 8 ? 8 : order.id.length)} is confirmed. We’ll keep you updated.'),
@@ -1855,8 +1901,13 @@ class _PaymentOption extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
           decoration: BoxDecoration(
-              color: group == value ? const Color(0xFFFFF5F7) : Colors.white,
-              border: Border.all(color: group == value ? _wine : _line),
+              color: group == value
+                  ? Theme.of(context).colorScheme.secondaryContainer
+                  : Theme.of(context).colorScheme.surfaceContainerLow,
+              border: Border.all(
+                  color: group == value
+                      ? Theme.of(context).colorScheme.primary
+                      : Theme.of(context).colorScheme.outlineVariant),
               borderRadius: BorderRadius.circular(16)),
           child: Row(children: [
             Radio<String>(
@@ -1865,35 +1916,42 @@ class _PaymentOption extends StatelessWidget {
                 onChanged: (v) {
                   if (v != null) onChanged(v);
                 },
-                activeColor: _wine),
-            Icon(icon, color: _wine, size: 21),
+                activeColor: Theme.of(context).colorScheme.primary),
+            Icon(icon, color: Theme.of(context).colorScheme.primary, size: 21),
             const SizedBox(width: 11),
             Expanded(
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                   Text(title,
-                      style: const TextStyle(
-                          fontWeight: FontWeight.w700, color: _ink)),
+                      style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: Theme.of(context).colorScheme.onSurface)),
                   Text(subtitle,
-                      style: const TextStyle(fontSize: 11, color: _muted))
+                      style: TextStyle(
+                          fontSize: 11,
+                          color:
+                              Theme.of(context).colorScheme.onSurfaceVariant))
                 ]))
           ]),
         ),
       );
 }
 
-Widget _priceRow(String title, String value,
+Widget _priceRow(BuildContext context, String title, String value,
         {bool bold = false, Color? color}) =>
     Row(children: [
       Expanded(
           child: Text(title,
               style: TextStyle(
-                  color: color ?? (bold ? _ink : _muted),
+                  color: color ??
+                      (bold
+                          ? Theme.of(context).colorScheme.onSurface
+                          : Theme.of(context).colorScheme.onSurfaceVariant),
                   fontWeight: bold ? FontWeight.w800 : FontWeight.w500))),
       Text(value,
           style: TextStyle(
-              color: color ?? _ink,
+              color: color ?? Theme.of(context).colorScheme.onSurface,
               fontWeight: bold ? FontWeight.w800 : FontWeight.w600,
               fontSize: bold ? 16 : 13))
     ]);
@@ -1903,15 +1961,35 @@ class AccountTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final api = StoreScope.of(context);
+    final themeController = StoreScope.themeOf(context);
     final user = api.user;
     if (user == null) {
-      return _EmptyState(
-          icon: Icons.person_outline,
-          title: 'The best of Ajiomart, together',
-          message:
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(18, 18, 18, 30),
+        children: [
+          const _Eyebrow('Your account'),
+          const SizedBox(height: 4),
+          Text('Make Ajiomart yours.',
+              style: Theme.of(context).textTheme.headlineLarge),
+          const SizedBox(height: 6),
+          Text(
               'Sign in for saved favourites, faster checkout, and order updates.',
-          button: 'Sign in / Create account',
-          onPressed: () => Navigator.pushNamed(context, '/auth'));
+              style: Theme.of(context).textTheme.bodyMedium),
+          const SizedBox(height: 18),
+          Card(
+            child: Column(children: [
+              _ThemeModeTile(themeController: themeController),
+              const Divider(height: 1, indent: 58),
+              _AccountAction(
+                icon: Icons.person_outline,
+                title: 'Sign in / Create account',
+                subtitle: 'Save favourites and track your orders',
+                onTap: () => Navigator.pushNamed(context, '/auth'),
+              ),
+            ]),
+          ),
+        ],
+      );
     }
     return ListView(
         padding: const EdgeInsets.fromLTRB(18, 18, 18, 30),
@@ -1924,6 +2002,8 @@ class AccountTab extends StatelessWidget {
           const SizedBox(height: 5),
           Text(user.email, style: Theme.of(context).textTheme.bodyMedium),
           const SizedBox(height: 19),
+          Card(child: _ThemeModeTile(themeController: themeController)),
+          const SizedBox(height: 12),
           Card(
               child: Column(children: [
             _AccountAction(
@@ -1981,10 +2061,27 @@ class AccountTab extends StatelessWidget {
           const SizedBox(height: 9),
           TextButton(
               onPressed: () => _confirmDeleteAccount(context, api),
-              child:
-                  const Text('Delete account', style: TextStyle(color: _wine))),
+              child: Text('Delete account',
+                  style:
+                      TextStyle(color: Theme.of(context).colorScheme.primary))),
         ]);
   }
+}
+
+class _ThemeModeTile extends StatelessWidget {
+  const _ThemeModeTile({required this.themeController});
+
+  final AjiomartThemeController themeController;
+
+  @override
+  Widget build(BuildContext context) => SwitchListTile(
+        value: themeController.isDarkMode,
+        onChanged: (enabled) => themeController.setDarkMode(enabled),
+        secondary: Icon(Icons.dark_mode_outlined,
+            color: Theme.of(context).colorScheme.primary),
+        title: const Text('Dark mode'),
+        subtitle: const Text('Use a darker look across Ajiomart'),
+      );
 }
 
 class _AccountAction extends StatelessWidget {
@@ -1999,9 +2096,11 @@ class _AccountAction extends StatelessWidget {
   final VoidCallback onTap;
   @override
   Widget build(BuildContext context) => ListTile(
-      leading: Icon(icon, color: _wine),
+      leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
       title: Text(title,
-          style: const TextStyle(fontWeight: FontWeight.w700, color: _ink)),
+          style: TextStyle(
+              fontWeight: FontWeight.w700,
+              color: Theme.of(context).colorScheme.onSurface)),
       subtitle: Text(subtitle, style: const TextStyle(fontSize: 11)),
       trailing: const Icon(Icons.chevron_right_rounded),
       onTap: onTap);
@@ -2074,14 +2173,16 @@ class OrderHistoryScreen extends StatelessWidget {
             icon: const Icon(Icons.refresh_rounded))
       ]),
       body: api.ordersLoading && orders.isEmpty
-          ? const Center(child: CircularProgressIndicator(color: _wine))
+          ? Center(
+              child: CircularProgressIndicator(
+                  color: Theme.of(context).colorScheme.primary))
           : orders.isEmpty
               ? const _EmptyState(
                   icon: Icons.receipt_long_outlined,
                   title: 'No orders yet',
                   message: 'Once you checkout, your orders will show here.')
               : RefreshIndicator(
-                  color: _wine,
+                  color: Theme.of(context).colorScheme.primary,
                   onRefresh: api.refreshOrders,
                   child: ListView.separated(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
@@ -2114,45 +2215,51 @@ class _CustomerOrderCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                       Text(order.paymentMethod.toUpperCase(),
-                          style: const TextStyle(
-                              color: _wine,
+                          style: TextStyle(
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
                               letterSpacing: 1.3)),
                       const SizedBox(height: 4),
                       Text(money(order.total),
-                          style: const TextStyle(
-                              color: _ink,
+                          style: TextStyle(
+                              color: Theme.of(context).colorScheme.onSurface,
                               fontSize: 22,
                               fontWeight: FontWeight.w800)),
                       Text(
                           order.createdAt == null
                               ? 'Order #${order.id.substring(0, 8)}'
                               : '${order.createdAt!.day}/${order.createdAt!.month}/${order.createdAt!.year} · #${order.id.substring(0, 8)}',
-                          style: const TextStyle(color: _muted, fontSize: 11)),
+                          style: TextStyle(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
+                              fontSize: 11)),
                     ])),
                 Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                     decoration: BoxDecoration(
-                        color: const Color(0xFFF2E9E5),
+                        color:
+                            Theme.of(context).colorScheme.surfaceContainerHigh,
                         borderRadius: BorderRadius.circular(20)),
                     child: Text(prettyStatus(order.status),
-                        style: const TextStyle(
-                            color: _wine,
+                        style: TextStyle(
+                            color: Theme.of(context).colorScheme.primary,
                             fontWeight: FontWeight.w700,
                             fontSize: 11))),
               ]),
               const SizedBox(height: 12),
-              _priceRow('Items subtotal', money(order.subtotal)),
+              _priceRow(context, 'Items subtotal', money(order.subtotal)),
               if (order.discount > 0) ...[
                 const SizedBox(height: 4),
-                _priceRow('Online payment savings', '−${money(order.discount)}',
-                    color: const Color(0xFF50755D))
+                _priceRow(context, 'Online payment savings',
+                    '−${money(order.discount)}',
+                    color: Theme.of(context).colorScheme.tertiary)
               ],
               if (order.codCharges > 0) ...[
                 const SizedBox(height: 4),
-                _priceRow('COD fee', money(order.codCharges))
+                _priceRow(context, 'COD fee', money(order.codCharges))
               ],
               const Divider(height: 21),
               ...order.items.map((item) => Padding(
@@ -2172,40 +2279,47 @@ class _CustomerOrderCard extends StatelessWidget {
                           Text(item.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontWeight: FontWeight.w700,
-                                  color: _ink,
+                                  color:
+                                      Theme.of(context).colorScheme.onSurface,
                                   fontSize: 12)),
                           Text(
                               '${item.quantity} × ${money(item.price)} · ${item.color} · ${item.size}',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style:
-                                  const TextStyle(color: _muted, fontSize: 10))
+                              style: TextStyle(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
+                                  fontSize: 10))
                         ])),
                   ]))),
               Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                      color: const Color(0xFFF7F1ED),
+                      color: Theme.of(context).colorScheme.surfaceContainer,
                       borderRadius: BorderRadius.circular(13)),
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(children: [
-                          const Icon(Icons.local_shipping_outlined,
-                              color: _wine, size: 18),
+                          Icon(Icons.local_shipping_outlined,
+                              color: Theme.of(context).colorScheme.primary,
+                              size: 18),
                           const SizedBox(width: 7),
                           Expanded(
                               child: Text(order.courierPartner,
-                                  style: const TextStyle(
-                                      color: _ink,
+                                  style: TextStyle(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurface,
                                       fontWeight: FontWeight.w700,
                                       fontSize: 12))),
                           Text(prettyStatus(order.status),
-                              style: const TextStyle(
-                                  color: _wine,
+                              style: TextStyle(
+                                  color: Theme.of(context).colorScheme.primary,
                                   fontWeight: FontWeight.w700,
                                   fontSize: 10))
                         ]),
@@ -2214,15 +2328,20 @@ class _CustomerOrderCard extends StatelessWidget {
                             order.trackingNote.isEmpty
                                 ? 'Tracking details will appear once your order is packed.'
                                 : order.trackingNote,
-                            style:
-                                const TextStyle(color: _muted, fontSize: 11)),
+                            style: TextStyle(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
+                                fontSize: 11)),
                         if (order.trackingNumber.isNotEmpty)
                           Padding(
                               padding: const EdgeInsets.only(top: 4),
                               child: Text(
                                   'Tracking no. ${order.trackingNumber}',
-                                  style: const TextStyle(
-                                      color: _ink,
+                                  style: TextStyle(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurface,
                                       fontSize: 11,
                                       fontWeight: FontWeight.w600))),
                         if (order.delhiveryStatus.isNotEmpty)
@@ -2230,8 +2349,9 @@ class _CustomerOrderCard extends StatelessWidget {
                               padding: const EdgeInsets.only(top: 4),
                               child: Text(
                                   'Delhivery · ${order.delhiveryStatus}',
-                                  style: const TextStyle(
-                                      color: _wine,
+                                  style: TextStyle(
+                                      color:
+                                          Theme.of(context).colorScheme.primary,
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700))),
                         if (order.trackingEvents.isNotEmpty) ...[
@@ -2243,9 +2363,11 @@ class _CustomerOrderCard extends StatelessWidget {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        const Text('•  ',
+                                        Text('•  ',
                                             style: TextStyle(
-                                                color: _wine,
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .primary,
                                                 fontWeight: FontWeight.w900)),
                                         Expanded(
                                             child: Text(
@@ -2259,8 +2381,10 @@ class _CustomerOrderCard extends StatelessWidget {
                                                         value != null &&
                                                         '$value'.isNotEmpty)
                                                     .join(' · '),
-                                                style: const TextStyle(
-                                                    color: _muted,
+                                                style: TextStyle(
+                                                    color: Theme.of(context)
+                                                        .colorScheme
+                                                        .onSurfaceVariant,
                                                     fontSize: 10)))
                                       ]))),
                         ],
@@ -2296,13 +2420,17 @@ class _CustomerOrderCard extends StatelessWidget {
                             color: index == 0
                                 ? Colors.transparent
                                 : active
-                                    ? _wine
-                                    : _line)),
+                                    ? Theme.of(context).colorScheme.primary
+                                    : Theme.of(context)
+                                        .colorScheme
+                                        .outlineVariant)),
                     Container(
                         width: 9,
                         height: 9,
                         decoration: BoxDecoration(
-                            color: active ? _wine : _line,
+                            color: active
+                                ? Theme.of(context).colorScheme.primary
+                                : Theme.of(context).colorScheme.outlineVariant,
                             shape: BoxShape.circle)),
                     Expanded(
                         child: Container(
@@ -2310,14 +2438,18 @@ class _CustomerOrderCard extends StatelessWidget {
                             color: index == timeline.length - 1
                                 ? Colors.transparent
                                 : active && index < currentIndex
-                                    ? _wine
-                                    : _line))
+                                    ? Theme.of(context).colorScheme.primary
+                                    : Theme.of(context)
+                                        .colorScheme
+                                        .outlineVariant))
                   ]),
                   const SizedBox(height: 4),
                   Text(prettyStatus(status),
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                          color: active ? _wine : _muted,
+                          color: active
+                              ? Theme.of(context).colorScheme.primary
+                              : Theme.of(context).colorScheme.onSurfaceVariant,
                           fontSize: 8,
                           fontWeight:
                               active ? FontWeight.w700 : FontWeight.w400)),
@@ -2363,39 +2495,55 @@ class PrivacyScreen extends StatelessWidget {
       body: ListView(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 30),
           children: [
-            _Eyebrow('Ajiomart'),
-            SizedBox(height: 6),
+            const _Eyebrow('Ajiomart'),
+            const SizedBox(height: 6),
             Text('Your privacy matters.',
                 style: TextStyle(
-                    color: _ink, fontSize: 27, fontWeight: FontWeight.w700)),
-            SizedBox(height: 14),
-            const Text(
+                    color: Theme.of(context).colorScheme.onSurface,
+                    fontSize: 27,
+                    fontWeight: FontWeight.w700)),
+            const SizedBox(height: 14),
+            Text(
                 'This policy applies to the Ajiomart shopping app. Ajiomart uses your name, email, phone number, delivery address, cart, orders, payment status and references, courier tracking, and support messages to manage your account, take orders and payments, arrange delivery, and provide support. Postal codes are sent to Pincode API (api.pincodeapi.in) when you request a delivery-area lookup.',
-                style: TextStyle(color: _muted, height: 1.6)),
-            SizedBox(height: 16),
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    height: 1.6)),
+            const SizedBox(height: 16),
             Text('Service providers and payments',
                 style: TextStyle(
-                    color: _ink, fontWeight: FontWeight.w800, fontSize: 16)),
-            SizedBox(height: 5),
-            const Text(
+                    color: Theme.of(context).colorScheme.onSurface,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16)),
+            const SizedBox(height: 5),
+            Text(
                 'Supabase stores account, cart, order, and product-image data. Razorpay and your payment provider process online payments; Ajiomart receives payment status and transaction references and does not store card, UPI, or banking credentials. Delhivery receives the recipient name, phone number, delivery address, and parcel details to ship an order. If you choose WhatsApp support, your message is handled by WhatsApp. Each provider processes information under its own privacy terms.',
-                style: TextStyle(color: _muted, height: 1.6)),
-            SizedBox(height: 16),
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    height: 1.6)),
+            const SizedBox(height: 16),
             Text('Data storage and retention',
                 style: TextStyle(
-                    color: _ink, fontWeight: FontWeight.w800, fontSize: 16)),
-            SizedBox(height: 5),
-            const Text(
+                    color: Theme.of(context).colorScheme.onSurface,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16)),
+            const SizedBox(height: 5),
+            Text(
                 'Wishlist preferences are stored locally on your device. Account, cart, and order information are stored in Supabase and protected with access controls. We keep order records as needed to fulfil orders, assist customers, and meet legal or accounting requirements.',
-                style: TextStyle(color: _muted, height: 1.6)),
-            SizedBox(height: 16),
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    height: 1.6)),
+            const SizedBox(height: 16),
             Text('Account and data deletion',
                 style: TextStyle(
-                    color: _ink, fontWeight: FontWeight.w800, fontSize: 16)),
-            SizedBox(height: 5),
-            const Text(
+                    color: Theme.of(context).colorScheme.onSurface,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16)),
+            const SizedBox(height: 5),
+            Text(
                 'To request deletion of your Ajiomart account and associated personal data, use Delete account in your account screen or email care@ajiomart.com from your registered email address. Include your account email so support can verify the request. You can send the request even if you no longer have the app installed. Order records may be retained where required for legal or accounting purposes.',
-                style: TextStyle(color: _muted, height: 1.6)),
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    height: 1.6)),
             const SizedBox(height: 8),
             TextButton.icon(
                 onPressed: () => launchUrl(
@@ -2419,14 +2567,18 @@ class PrivacyScreen extends StatelessWidget {
                     ),
                 icon: const Icon(Icons.open_in_new_rounded),
                 label: const Text('Read the full privacy policy online')),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             Text('Data protection',
                 style: TextStyle(
-                    color: _ink, fontWeight: FontWeight.w800, fontSize: 16)),
-            SizedBox(height: 5),
+                    color: Theme.of(context).colorScheme.onSurface,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16)),
+            const SizedBox(height: 5),
             Text(
                 'Supabase Row Level Security limits account carts and orders to their owner and gives admins the access required to fulfil orders. Do not share your password or payment verification codes.',
-                style: TextStyle(color: _muted, height: 1.6)),
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    height: 1.6)),
           ]));
 }
 
@@ -2452,18 +2604,17 @@ class AdminScreen extends StatelessWidget {
         length: 3,
         child: Scaffold(
           appBar: AppBar(
-            title: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Ajiomart Dashboard',
-                      style: TextStyle(fontWeight: FontWeight.w800)),
-                  Text('ADMIN',
-                      style: TextStyle(
-                          fontSize: 9,
-                          color: _wine,
-                          letterSpacing: 1.5,
-                          fontWeight: FontWeight.w800))
-                ]),
+            title:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('Ajiomart Dashboard',
+                  style: TextStyle(fontWeight: FontWeight.w800)),
+              Text('ADMIN',
+                  style: TextStyle(
+                      fontSize: 9,
+                      color: Theme.of(context).colorScheme.primary,
+                      letterSpacing: 1.5,
+                      fontWeight: FontWeight.w800))
+            ]),
             actions: [
               IconButton(
                   onPressed: () async {
@@ -2509,7 +2660,9 @@ class _AdminCatalogTab extends StatelessWidget {
             Expanded(
                 child: Text(
                     '${products.length} products · ${products.fold<int>(0, (sum, product) => sum + product.stock)} units in stock',
-                    style: const TextStyle(color: _muted, fontSize: 12))),
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        fontSize: 12))),
             FilledButton.icon(
                 onPressed: () => _openProductEditor(context),
                 icon: const Icon(Icons.add, size: 18),
@@ -2545,8 +2698,10 @@ class _AdminCatalogTab extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                     Text(product.category.toUpperCase(),
-                                        style: const TextStyle(
-                                            color: _wine,
+                                        style: TextStyle(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .primary,
                                             fontSize: 9,
                                             letterSpacing: 1.1,
                                             fontWeight: FontWeight.w800)),
@@ -2554,19 +2709,27 @@ class _AdminCatalogTab extends StatelessWidget {
                                     Text(product.name,
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                            color: _ink,
+                                        style: TextStyle(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onSurface,
                                             fontWeight: FontWeight.w700,
                                             fontSize: 13)),
                                     const SizedBox(height: 5),
                                     Text(
                                         '${money(product.price)} · Stock ${product.stock}',
-                                        style: const TextStyle(
-                                            color: _muted, fontSize: 11)),
+                                        style: TextStyle(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                            fontSize: 11)),
                                     if (product.badge.isNotEmpty)
                                       Text(product.badge,
-                                          style: const TextStyle(
-                                              color: _muted, fontSize: 10))
+                                          style: TextStyle(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .onSurfaceVariant,
+                                              fontSize: 10))
                                   ])),
                               PopupMenuButton<String>(
                                   onSelected: (value) async {
@@ -2600,7 +2763,7 @@ Future<void> _openProductEditor(BuildContext context,
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    backgroundColor: const Color(0xFFFCF9F6),
+    backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
     builder: (_) => _ProductEditor(product: product),
   );
 }
@@ -2758,10 +2921,13 @@ class _ProductEditorState extends State<_ProductEditor> {
                         keyboard: TextInputType.number),
                     const SizedBox(height: 13),
                     Row(children: [
-                      const Expanded(
+                      Expanded(
                           child: Text('Product images · up to 6',
                               style: TextStyle(
-                                  fontWeight: FontWeight.w700, color: _ink))),
+                                  fontWeight: FontWeight.w700,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurface))),
                       TextButton.icon(
                           onPressed: _working ? null : _pickImages,
                           icon: const Icon(Icons.add_photo_alternate_outlined),
@@ -2786,8 +2952,9 @@ class _ProductEditorState extends State<_ProductEditor> {
                       Padding(
                           padding: const EdgeInsets.only(top: 10),
                           child: Text(_status,
-                              style:
-                                  const TextStyle(color: _wine, fontSize: 12))),
+                              style: TextStyle(
+                                  color: Theme.of(context).colorScheme.primary,
+                                  fontSize: 12))),
                     const SizedBox(height: 14),
                     FilledButton.icon(
                         onPressed: _working ? null : _save,
@@ -2965,27 +3132,34 @@ class _AdminOrderCardState extends State<_AdminOrderCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                   Text('${money(order.total)} · ${order.paymentMethod}',
-                      style: const TextStyle(
-                          color: _ink,
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
                           fontWeight: FontWeight.w800,
                           fontSize: 15)),
                   const SizedBox(height: 3),
                   Text('${order.customerName} · ${order.customerPhone}',
-                      style: const TextStyle(color: _muted, fontSize: 11)),
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          fontSize: 11)),
                   Text(
                       'Order #${order.id.substring(0, order.id.length > 10 ? 10 : order.id.length)} · ${order.items.length} item(s)',
-                      style: const TextStyle(color: _muted, fontSize: 10))
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          fontSize: 10))
                 ])),
             IconButton(
                 onPressed: () => _delete(context, api, order),
                 tooltip: 'Delete order',
-                icon: const Icon(Icons.delete_outline, color: _wine)),
+                icon: Icon(Icons.delete_outline,
+                    color: Theme.of(context).colorScheme.primary)),
           ])),
       Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14),
           child: Text(address,
-              style:
-                  const TextStyle(color: _muted, fontSize: 11, height: 1.35))),
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  fontSize: 11,
+                  height: 1.35))),
       Padding(
         padding: const EdgeInsets.fromLTRB(10, 5, 10, 4),
         child: DropdownButtonFormField<String>(
@@ -3021,19 +3195,25 @@ class _AdminOrderCardState extends State<_AdminOrderCard> {
                                   '${item.quantity} × ${item.name} · ${item.color} / ${item.size}',
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                      color: _muted, fontSize: 11))),
+                                  style: TextStyle(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurfaceVariant,
+                                      fontSize: 11))),
                           Text(money(item.price * item.quantity),
-                              style: const TextStyle(
-                                  color: _ink,
+                              style: TextStyle(
+                                  color:
+                                      Theme.of(context).colorScheme.onSurface,
                                   fontWeight: FontWeight.w700,
                                   fontSize: 11))
                         ])))
                     .toList())),
       ExpansionTile(
-          title: const Text('Shipping & tracking',
+          title: Text('Shipping & tracking',
               style: TextStyle(
-                  fontWeight: FontWeight.w700, color: _ink, fontSize: 13)),
+                  fontWeight: FontWeight.w700,
+                  color: Theme.of(context).colorScheme.onSurface,
+                  fontSize: 13)),
           subtitle: Text(order.delhiveryStatus.isNotEmpty
               ? 'Delhivery · ${order.delhiveryStatus}'
               : (order.trackingNumber.isNotEmpty
@@ -3195,9 +3375,11 @@ class _AdminOverviewTab extends StatelessWidget {
         children: [
           const _Eyebrow('Store performance'),
           const SizedBox(height: 5),
-          const Text('Ajiomart overview',
+          Text('Ajiomart overview',
               style: TextStyle(
-                  color: _ink, fontSize: 24, fontWeight: FontWeight.w700)),
+                  color: Theme.of(context).colorScheme.onSurface,
+                  fontSize: 24,
+                  fontWeight: FontWeight.w700)),
           const SizedBox(height: 13),
           Wrap(spacing: 10, runSpacing: 10, children: [
             _MetricCard(
@@ -3228,15 +3410,19 @@ class _AdminOverviewTab extends StatelessWidget {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Recent orders',
+                        Text('Recent orders',
                             style: TextStyle(
-                                color: _ink,
+                                color: Theme.of(context).colorScheme.onSurface,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w800)),
                         const SizedBox(height: 8),
                         if (orders.isEmpty)
-                          const Text('Orders will appear here after checkout.',
-                              style: TextStyle(color: _muted, fontSize: 12)),
+                          Text('Orders will appear here after checkout.',
+                              style: TextStyle(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
+                                  fontSize: 12)),
                         ...orders.take(5).map((order) => Padding(
                             padding: const EdgeInsets.symmetric(vertical: 7),
                             child: Row(children: [
@@ -3245,11 +3431,15 @@ class _AdminOverviewTab extends StatelessWidget {
                                       '${order.customerName} · ${prettyStatus(order.status)}',
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                          color: _ink, fontSize: 12))),
+                                      style: TextStyle(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onSurface,
+                                          fontSize: 12))),
                               Text(money(order.total),
-                                  style: const TextStyle(
-                                      color: _wine,
+                                  style: TextStyle(
+                                      color:
+                                          Theme.of(context).colorScheme.primary,
                                       fontWeight: FontWeight.w800,
                                       fontSize: 12))
                             ]))),
@@ -3277,11 +3467,12 @@ class _MetricCard extends StatelessWidget {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(icon, color: _wine),
+                    Icon(icon, color: Theme.of(context).colorScheme.primary),
                     const SizedBox(height: 12),
                     Text(title.toUpperCase(),
-                        style: const TextStyle(
-                            color: _muted,
+                        style: TextStyle(
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                             fontSize: 9,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 1.1)),
@@ -3289,14 +3480,17 @@ class _MetricCard extends StatelessWidget {
                     Text(value,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            color: _ink,
+                        style: TextStyle(
+                            color: Theme.of(context).colorScheme.onSurface,
                             fontSize: 22,
                             fontWeight: FontWeight.w800)),
                     Text(caption,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: _muted, fontSize: 10))
+                        style: TextStyle(
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
+                            fontSize: 10))
                   ]))));
 }
 
@@ -3344,7 +3538,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         IconButton(
             onPressed: () => api.toggleWishlist(product.id),
             icon: Icon(isSaved ? Icons.favorite : Icons.favorite_border,
-                color: _wine))
+                color: Theme.of(context).colorScheme.primary))
       ]),
       body: ListView(padding: const EdgeInsets.only(bottom: 30), children: [
         AspectRatio(
@@ -3373,7 +3567,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       width: _image == i ? 19 : 6,
                       height: 6,
                       decoration: BoxDecoration(
-                          color: _image == i ? _wine : Colors.white,
+                          color: _image == i
+                              ? Theme.of(context).colorScheme.primary
+                              : Colors.white,
                           borderRadius: BorderRadius.circular(10)),
                     ),
                   ),
@@ -3392,31 +3588,32 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               const SizedBox(height: 9),
               Row(children: [
                 Text(money(product.price),
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 19,
                         fontWeight: FontWeight.w800,
-                        color: _ink)),
+                        color: Theme.of(context).colorScheme.onSurface)),
                 if (product.originalPrice > product.price) ...[
                   const SizedBox(width: 8),
                   Text(money(product.originalPrice),
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 14,
-                          color: _muted,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                           decoration: TextDecoration.lineThrough)),
                   const SizedBox(width: 8),
                   Text(
                       '${((1 - product.price / product.originalPrice) * 100).round()}% off',
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 12,
-                          color: _wine,
+                          color: Theme.of(context).colorScheme.primary,
                           fontWeight: FontWeight.w700)),
                 ],
                 const Spacer(),
                 const Icon(Icons.star_rounded,
                     color: Color(0xFFD29B45), size: 19),
                 Text(' ${product.rating.toStringAsFixed(1)}',
-                    style: const TextStyle(
-                        color: _ink, fontWeight: FontWeight.w700)),
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurface,
+                        fontWeight: FontWeight.w700)),
               ]),
               const SizedBox(height: 13),
               Text(product.description,
@@ -3440,8 +3637,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       ? '${product.stock} available'
                       : 'Currently out of stock',
                   style: TextStyle(
-                      color:
-                          product.stock > 0 ? const Color(0xFF50755D) : _wine,
+                      color: product.stock > 0
+                          ? Theme.of(context).colorScheme.tertiary
+                          : Theme.of(context).colorScheme.primary,
                       fontSize: 12,
                       fontWeight: FontWeight.w700)),
               const SizedBox(height: 16),
@@ -3528,8 +3726,10 @@ class _OptionChips extends StatelessWidget {
   Widget build(BuildContext context) =>
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(label,
-            style: const TextStyle(
-                color: _ink, fontWeight: FontWeight.w700, fontSize: 13)),
+            style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurface,
+                fontWeight: FontWeight.w700,
+                fontSize: 13)),
         const SizedBox(height: 8),
         Wrap(
             spacing: 8,
@@ -3539,7 +3739,8 @@ class _OptionChips extends StatelessWidget {
                     label: Text(option),
                     selected: value == option,
                     onSelected: (_) => onSelected(option),
-                    selectedColor: const Color(0xFFF0DDE2)))
+                    selectedColor:
+                        Theme.of(context).colorScheme.secondaryContainer))
                 .toList()),
       ]);
 }
@@ -3661,7 +3862,9 @@ class _AuthScreenState extends State<AuthScreen> {
               Padding(
                   padding: const EdgeInsets.only(top: 14),
                   child: Text(_message,
-                      style: const TextStyle(color: _wine, fontSize: 13))),
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.primary,
+                          fontSize: 13))),
             const SizedBox(height: 18),
             FilledButton(
                 onPressed: _working ? null : _submit,
